@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STM32 Roadmap 12 tháng</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f7f7f5;color:#37352f;min-height:100vh;padding:24px 16px 48px}
+.container{max-width:780px;margin:0 auto}
+h1{font-size:22px;font-weight:700;margin-bottom:4px;color:#37352f}
+.subtitle{font-size:13px;color:#9b9a97;margin-bottom:20px}
+.qnav{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.qb{padding:5px 14px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid #e0dedd;background:#fff;color:#787774;transition:all .15s}
+.qb.on{background:#2383e2;color:#fff;border-color:#2383e2}
+.prog-row{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.prog-bar{flex:1;height:6px;background:#e9e9e7;border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:#2383e2;border-radius:3px;transition:width .4s}
+.prog-lbl{font-size:12px;color:#9b9a97;white-space:nowrap}
+.phase-lbl{font-size:11px;font-weight:600;color:#9b9a97;text-transform:uppercase;letter-spacing:.06em;margin:18px 0 8px}
+.mcard{background:#fff;border:1px solid #e9e9e7;border-radius:8px;padding:13px 15px;margin-bottom:7px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.mcard:hover{border-color:#c4c4c0;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.mcard.done{border-left:3px solid #0f7b6c;border-radius:0 8px 8px 0}
+.mcard.half{border-left:3px solid #d9730d;border-radius:0 8px 8px 0}
+.mh{display:flex;align-items:center;gap:8px}
+.mnum{font-size:11px;color:#9b9a97;width:62px;flex-shrink:0;line-height:1.4}
+.mtitle{font-size:13px;font-weight:600;color:#37352f;flex:1}
+.mtag{font-size:10px;padding:2px 9px;border-radius:20px;flex-shrink:0;font-weight:500}
+.t1{background:#e8f3ff;color:#1a65c9}
+.t2{background:#fff3e0;color:#b35900}
+.t3{background:#f0eeff;color:#5344ab}
+.t4{background:#e6f7f4;color:#0c6b5e}
+.chevron{font-size:12px;color:#9b9a97;transition:transform .2s;flex-shrink:0}
+.chevron.open{transform:rotate(180deg)}
+.mini-prog{height:3px;background:#e9e9e7;border-radius:2px;overflow:hidden;margin-top:8px}
+.mini-fill{height:100%;background:#2383e2;border-radius:2px}
+.detail{display:none;margin-top:12px;padding-top:12px;border-top:1px solid #e9e9e7}
+.detail.open{display:block}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+@media(max-width:500px){.dgrid{grid-template-columns:1fr}}
+.dbox{background:#f7f7f5;border-radius:6px;padding:9px 11px}
+.dlbl{font-size:10px;font-weight:600;color:#9b9a97;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.dval{font-size:12px;color:#555452;line-height:1.6}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px;margin-bottom:8px}
+.wk{background:#f7f7f5;border-radius:6px;padding:8px 10px}
+.wk-lbl{font-size:10px;font-weight:600;color:#9b9a97;margin-bottom:3px}
+.wk-val{font-size:11px;color:#555452;line-height:1.5}
+.ugv-row{background:#e8f3ff;border-radius:6px;padding:8px 11px;margin-bottom:8px;font-size:12px;color:#1a65c9;line-height:1.5}
+.ugv-row strong{font-weight:600}
+.ratio-wrap{background:#f7f7f5;border-radius:6px;padding:9px 11px;margin-bottom:8px}
+.rr{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.rr:last-child{margin-bottom:0}
+.rl{font-size:11px;color:#787774;width:58px;flex-shrink:0}
+.rt{flex:1;height:5px;border-radius:3px;background:#e9e9e7;overflow:hidden}
+.rf{height:100%;border-radius:3px}
+.rv{font-size:11px;font-weight:600;color:#37352f;width:30px;text-align:right}
+.tasks-wrap{margin-bottom:8px}
+.ti{display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-bottom:1px solid #f1f1ef;font-size:12px;color:#555452;cursor:pointer}
+.ti:last-child{border-bottom:none}
+.ti:hover{color:#37352f}
+.chk{width:15px;height:15px;border-radius:3px;border:1.5px solid #c4c4c0;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;background:#fff;font-size:9px;color:transparent;transition:all .15s}
+.chk.on{background:#0f7b6c;border-color:#0f7b6c;color:#fff}
+.done-btn{width:100%;padding:8px;border-radius:6px;font-size:12px;cursor:pointer;background:#fff;border:1px solid #e0dedd;color:#787774;margin-top:4px;font-weight:500;transition:all .15s}
+.done-btn:hover{background:#f7f7f5;border-color:#c4c4c0}
+.done-btn.is-done{background:#e6f7f4;border-color:#0f7b6c;color:#0c6b5e}
+.footer{text-align:center;font-size:11px;color:#c4c4c0;margin-top:32px}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>STM32 Roadmap 12 tháng</h1>
+  <div class="subtitle">Board: Blue Pill F103C8T6 · HAL · T2–T5 tối 20–22h + T7 sáng 08–11h</div>
+
+  <div class="qnav" id="qnav">
+    <button class="qb on" onclick="setQ(0)">Cả năm</button>
+    <button class="qb" onclick="setQ(1)">Q1 — Tháng 1–3</button>
+    <button class="qb" onclick="setQ(2)">Q2 — Tháng 4–6</button>
+    <button class="qb" onclick="setQ(3)">Q3 — Tháng 7–9</button>
+    <button class="qb" onclick="setQ(4)">Q4 — Tháng 10–12</button>
+  </div>
+
+  <div class="prog-row">
+    <div class="prog-bar"><div class="prog-fill" id="pf" style="width:0%"></div></div>
+    <div class="prog-lbl" id="pl">0 / 12 tháng</div>
+  </div>
+
+  <div id="list"></div>
+  <div class="footer">STM32 Roadmap · Cập nhật theo tiến độ thực tế</div>
+</div>
+
+<script>
+const months=[
+  {q:1,num:1,title:"GPIO, Timer, UART",tag:"t1",tl:"Nền tảng",ratio:70,
+   focus:"Tuần 1–4: GPIO → PWM servo → UART ring buffer. Rút gọn tuần 1 vì đã biết GPIO.",
+   milestone:"Viết được set_servo_angle() và UART command parser từ đầu",
+   ugv:"Hiểu tại sao VESC nhận PPM 50Hz, debug UART config trên SIYI N7",
+   weeks:[{w:"Tuần 1 (rút gọn)",a:"Ôn GPIO bare-metal vs HAL, EXTI button debounce"},{w:"Tuần 2–3",a:"TIM1 PWM 50Hz, hàm set_servo_angle(0..180)"},{w:"Tuần 4",a:"UART RX interrupt + ring buffer 64B + command parser"}],
+   checks:["Blink bare-metal GPIOC->ODR vs HAL so sánh","PWM servo 50Hz qua TIM1_CH1","UART RX ring buffer không drop byte","Parser: LED ON/OFF, SERVO 90","Ghi chú 1 trang: HAL vs register"]},
+  {q:1,num:2,title:"I2C + SPI — sensor và storage",tag:"t1",tl:"Peripheral",ratio:70,
+   focus:"Đọc MPU6050 qua I2C 100Hz, ghi W25Q32 flash qua SPI. Debug bằng logic analyzer.",
+   milestone:"Mini datalogger: timestamp + IMU ghi vào flash mỗi giây",
+   ugv:"Hiểu cách ZT6 gimbal đọc sensor nội bộ, debug I2C bus trên UGV",
+   weeks:[{w:"Tuần 1–2",a:"I2C MPU6050: WHO_AM_I → raw accel/gyro → 100Hz CSV"},{w:"Tuần 3–4",a:"SPI W25Q32: JEDEC ID → erase → write → read verify"}],
+   checks:["I2C scan, MPU6050 WHO_AM_I = 0x68","Read 6 trục accel+gyro, convert g/DPS","SPI W25Q page write + read verify","Mini datalogger: timestamp + IMU vào flash"]},
+  {q:1,num:3,title:"ADC/DMA + FreeRTOS",tag:"t1",tl:"RTOS",ratio:65,
+   focus:"ADC 2 kênh qua DMA circular, sau đó FreeRTOS 3 task song song. Bước ngoặt giai đoạn 1.",
+   milestone:"3 task FreeRTOS chạy ổn 1 giờ không crash",
+   ugv:"Hiểu tại sao ArduPilot dùng scheduler thay bare-metal while loop",
+   weeks:[{w:"Tuần 1–2",a:"ADC DMA circular: voltage + NTC temp, moving average 16 mẫu"},{w:"Tuần 3–4",a:"FreeRTOS: IMU task → xQueue → UART task, mutex SPI bus"}],
+   checks:["ADC DMA circular 2ch không block CPU","FreeRTOS 2 task blink độc lập","Queue IMU→UART task","Stack HWM monitor, không overflow","1h soak test không crash"]},
+  {q:2,num:4,title:"Binary protocol + CAN bus",tag:"t2",tl:"Protocol",ratio:65,
+   focus:"Thiết kế binary protocol CRC8, sau đó CAN 500kbps decode VESC status packet.",
+   milestone:"Gửi SET_DUTY tới VESC thật ở 5% duty qua CAN từ STM32",
+   ugv:"Decode VESC CAN packet thật — RPM/Current/Duty đọc từ board UGV",
+   weeks:[{w:"Tuần 1–2",a:"Frame [0xAA][len][cmd][payload][CRC8] + Python sender test"},{w:"Tuần 3–4",a:"CAN 500kbps loopback → 2 board → decode VESC ID 0x04"}],
+   checks:["Frame protocol tự viết + CRC8 lookup table","Python sender: CMD_SET_SERVO, CMD_LED","CAN loopback 500kbps pass","Decode VESC status 0x04: RPM/Current/Duty","SET_DUTY 5% gửi tới VESC thật"]},
+  {q:2,num:5,title:"Bootloader + Flash memory",tag:"t2",tl:"System",ratio:60,
+   focus:"Bootloader 0x8000000, app 0x8004000. Linker script, jump_to_app(), mini UART OTA.",
+   milestone:"Bootloader + app 2 binary, UART command U trigger update",
+   ugv:"Hiểu tại sao update firmware N7/VESC không brick — cùng cơ chế bootloader",
+   weeks:[{w:"Tuần 1–2",a:"Linker script app 0x8004000, jump_to_app() Cortex-M chuẩn"},{w:"Tuần 3",a:"Bootloader check PA0 1s → stay/jump, flash 2 binary"},{w:"Tuần 4",a:"UART mini bootloader: nhận hex → ghi flash"}],
+   checks:["Linker app tại 0x8004000","jump_to_app() không hardfault","Bootloader stay/jump theo PA0","UART mini bootloader nhận + ghi flash"]},
+  {q:2,num:6,title:"Mini project 1 — Telemetry node",tag:"t2",tl:"Project",ratio:55,
+   focus:"Tổng hợp Q1–Q2: IMU → FreeRTOS → CAN → UART → Python dashboard realtime.",
+   milestone:"Module hoàn chỉnh deploy được lên UGV, có README đầy đủ",
+   ugv:"Gắn trực tiếp vào UGV tank làm secondary telemetry bên cạnh Mission Planner",
+   weeks:[{w:"Tuần 1",a:"Block diagram + interface definition trước khi code"},{w:"Tuần 2–3",a:"4 task FreeRTOS: IMU, CAN_TX, UART_FWD, IWDG watchdog"},{w:"Tuần 4",a:"Python matplotlib IMU realtime + README + 2h soak test"}],
+   checks:["Block diagram + interface trước khi code","4 task FreeRTOS + IWDG 500ms","Python matplotlib plot IMU realtime","2h soak test không crash","README: pinout, build guide, architecture"]},
+  {q:3,num:7,title:"Bare-metal — viết lại driver từ register",tag:"t3",tl:"Deep",ratio:55,
+   focus:"Học lại bên dưới HAL: viết UART và I2C driver trực tiếp từ register — không 1 dòng HAL.",
+   milestone:"Đọc MPU6050 hoàn toàn không dùng HAL nào",
+   ugv:"Biết khi nào bypass HAL — HAL đôi khi chậm/quirky với realtime system",
+   weeks:[{w:"Tuần 1–2",a:"UART bare-metal: USART_CR1/SR/DR, baud rate tính tay từ APB"},{w:"Tuần 3–4",a:"I2C bare-metal: START/STOP tay, ACK/NACK, timeout — đọc MPU6050"}],
+   checks:["UART bare-metal baud rate tính tay","I2C bare-metal START/RESTART/STOP","MPU6050 đọc qua I2C tự viết","So sánh code size + latency HAL vs bare-metal"]},
+  {q:3,num:8,title:"Power system + hardware analysis",tag:"t3",tl:"Hardware",ratio:55,
+   focus:"BMS, buck converter, decoupling cap, inrush — kết hợp lý thuyết với UGV thực tế.",
+   milestone:"Power analysis report UGV — tìm và fix ít nhất 1 vấn đề power",
+   ugv:"Optimize power system UGV tank, giảm noise ảnh hưởng đến IMU và GPS",
+   weeks:[{w:"Tuần 1–2",a:"Đo ripple 5V/3.3V rail bằng oscilloscope, tính efficiency buck"},{w:"Tuần 3–4",a:"Design power filter STM32 module, tính decoupling cap, test EMI"}],
+   checks:["Đo ripple trên 5V/3.3V rail UGV","Tính decoupling cap cho STM32","Power filter design + before/after test","Document: power rail schematic UGV"]},
+  {q:3,num:9,title:"Sensor fusion + Kalman filter",tag:"t3",tl:"Algorithm",ratio:50,
+   focus:"Kalman 1D từ công thức, sau đó complementary filter pitch/roll. Hiểu EKF ArduPilot.",
+   milestone:"Attitude pitch/roll ±1° accuracy so với inclinometer reference",
+   ugv:"Hiểu tại sao EKF ArduPilot cho kết quả như vậy, debug compass variance dễ hơn",
+   weeks:[{w:"Tuần 1–2",a:"Kalman 1D implement từ công thức, test filter accel noise MPU6050"},{w:"Tuần 3–4",a:"Complementary filter pitch/roll, tune alpha, so sánh vs ArduPilot log"}],
+   checks:["Kalman 1D implement từ công thức","Complementary filter pitch/roll","Tune alpha: minimize lag vs noise","Plot output vs ArduPilot attitude log"]},
+  {q:4,num:10,title:"RF + LoRa wireless protocol",tag:"t4",tl:"RF",ratio:55,
+   focus:"SX1276 LoRa qua SPI, custom packet protocol, range test 200m ngoài trời.",
+   milestone:"LoRa link 200m ngoài trời — IMU telemetry 10Hz ổn định",
+   ugv:"So sánh với SIYI ZT6 datalink — hiểu trade-off latency/range/bandwidth",
+   weeks:[{w:"Tuần 1–2",a:"SX1276 SPI driver, TX/RX packet CRC, RSSI measurement"},{w:"Tuần 3–4",a:"Custom LoRa telemetry STM32→PC, RSSI log, 200m outdoor test"}],
+   checks:["SX1276 SPI init + loopback","TX/RX packet với CRC","RSSI log theo khoảng cách","200m outdoor test 10Hz IMU telemetry"]},
+  {q:4,num:11,title:"Safety-critical patterns + watchdog",tag:"t4",tl:"Safety",ratio:55,
+   focus:"Fault detection, graceful degradation, state machine. DO-178C cơ bản cho drone/UGV.",
+   milestone:"State machine NORMAL → DEGRADED → SAFE_STOP đúng sequence",
+   ugv:"UGV failsafe khi mất tín hiệu, motor safe stop sequence có document",
+   weeks:[{w:"Tuần 1–2",a:"IWDG+WWDG pattern, task health monitor, safe state machine"},{w:"Tuần 3–4",a:"Fault injection test: kill task → verify recovery, document failsafe"}],
+   checks:["IWDG + task kick pattern","Safe state machine NORMAL/DEGRADED/SAFE","Fault injection: kill task, verify recovery","Document failsafe sequence UGV"]},
+  {q:4,num:12,title:"Capstone — Autonomous telemetry system",tag:"t4",tl:"Capstone",ratio:60,
+   focus:"Project tổng hợp 12 tháng: IMU + CAN + LoRa + Bootloader + Failsafe. Deploy lên UGV thật.",
+   milestone:"GitHub repo public — code + doc + video demo UGV ngoài thực địa",
+   ugv:"Deploy thật lên UGV tank — secondary telemetry độc lập bên cạnh Mission Planner",
+   weeks:[{w:"Tuần 1",a:"Architecture doc: block diagram, interface spec, test plan"},{w:"Tuần 2–3",a:"6 task FreeRTOS: IMU, CAN_RX/TX, LoRa_TX, UART_FWD, WDG + OTA"},{w:"Tuần 4",a:"Field test UGV thật + video demo + GitHub publish"}],
+   checks:["Architecture doc + interface spec","6 task FreeRTOS ổn định","CAN↔LoRa bridge hoạt động","OTA update qua LoRa","Field test UGV + quay video","GitHub publish README đầy đủ"]}
+];
+
+const qLabels={1:'Q1 — Tháng 1–3: Nền tảng STM32 HAL',2:'Q2 — Tháng 4–6: Protocol & System',3:'Q3 — Tháng 7–9: Deep dive & Algorithm',4:'Q4 — Tháng 10–12: RF, Safety & Capstone'};
+let done=new Set(),checks={},open=null,view=0;
+
+// Load saved state
+try{const s=localStorage.getItem('stm32');if(s){const d=JSON.parse(s);done=new Set(d.done||[]);checks=d.checks||{}}}catch(e){}
+
+function save(){try{localStorage.setItem('stm32',JSON.stringify({done:[...done],checks}))}catch(e){}}
+
+function setQ(v){view=v;document.querySelectorAll('.qb').forEach((b,i)=>b.classList.toggle('on',i===v));render()}
+
+function render(){
+  const list=document.getElementById('list');
+  list.innerHTML='';
+  const items=view===0?months:months.filter(m=>m.q===view);
+  let lastQ=0;
+  items.forEach(m=>{
+    if(view===0&&m.q!==lastQ){lastQ=m.q;const d=document.createElement('div');d.className='phase-lbl';d.textContent=qLabels[m.q];list.appendChild(d)}
+    const key='m'+m.num;
+    if(!checks[key])checks[key]=new Array(m.checks.length).fill(false);
+    const cnt=checks[key].filter(Boolean).length;
+    const pct=Math.round(cnt/m.checks.length*100);
+    const isDone=done.has(m.num);
+    const isHalf=!isDone&&cnt>0;
+    const isOpen=open===m.num;
+    const card=document.createElement('div');
+    card.className='mcard'+(isDone?' done':isHalf?' half':'');
+    card.onclick=()=>{open=isOpen?null:m.num;render()};
+    card.innerHTML=`
+      <div class="mh">
+        <div class="mnum">Tháng ${m.num}<br><span style="font-size:9px;color:#c4c4c0">2025</span></div>
+        <div class="mtitle">${m.title}</div>
+        <span class="mtag ${m.tag}">${m.tl}</span>
+        <span class="chevron ${isOpen?'open':''}">▾</span>
+      </div>
+      ${cnt>0&&!isDone?`<div class="mini-prog"><div class="mini-fill" style="width:${pct}%"></div></div>`:''}
+      <div class="detail ${isOpen?'open':''}">
+        <div class="dgrid">
+          <div class="dbox"><div class="dlbl">Tập trung</div><div class="dval">${m.focus}</div></div>
+          <div class="dbox"><div class="dlbl">Milestone tháng</div><div class="dval">${m.milestone}</div></div>
+        </div>
+        <div class="dbox" style="margin-bottom:8px">
+          <div class="dlbl" style="margin-bottom:6px">Breakdown theo tuần</div>
+          <div class="wgrid">${m.weeks.map(w=>`<div class="wk"><div class="wk-lbl">${w.w}</div><div class="wk-val">${w.a}</div></div>`).join('')}</div>
+        </div>
+        <div class="ugv-row">🛸 <strong>Liên hệ UGV/drone:</strong> ${m.ugv}</div>
+        <div class="ratio-wrap">
+          <div class="dlbl" style="margin-bottom:6px">Tỷ lệ tháng này</div>
+          <div class="rr"><div class="rl">Làm việc</div><div class="rt"><div class="rf" style="width:${m.ratio}%;background:#2383e2"></div></div><div class="rv">${m.ratio}%</div></div>
+          <div class="rr"><div class="rl">Học nhúng</div><div class="rt"><div class="rf" style="width:${100-m.ratio}%;background:#0f7b6c"></div></div><div class="rv">${100-m.ratio}%</div></div>
+        </div>
+        <div class="tasks-wrap">
+          <div class="dlbl" style="margin-bottom:5px">Checklist milestone</div>
+          ${m.checks.map((c,i)=>`<div class="ti" onclick="event.stopPropagation();tick(${m.num},${i})"><div class="chk ${checks[key][i]?'on':''}">✓</div><span style="${checks[key][i]?'text-decoration:line-through;opacity:.45':''}">${c}</span></div>`).join('')}
+        </div>
+        <button class="done-btn ${isDone?'is-done':''}" onclick="event.stopPropagation();markDone(${m.num})">${isDone?'↩ Đánh dấu lại chưa xong':'✓ Hoàn thành tháng này'}</button>
+      </div>`;
+    list.appendChild(card);
+  });
+  const d=done.size;
+  document.getElementById('pf').style.width=Math.round(d/12*100)+'%';
+  document.getElementById('pl').textContent=d+' / 12 tháng';
+}
+
+function tick(mn,i){const k='m'+mn;checks[k][i]=!checks[k][i];save();render()}
+function markDone(mn){done.has(mn)?done.delete(mn):done.add(mn);open=null;save();render()}
+render();
+</script>
+</body>
+</html>
